@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLink - 连接你的健身之旅</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #FF6B35 0%, #FF8C42 50%, #FFA726 100%);
+            --secondary-gradient: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            --accent-color: #FF6B35;
+            --text-primary: #2C3E50;
+            --text-secondary: #7F8C8D;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-light: 0 8px 32px rgba(31, 38, 135, 0.15);
+            --shadow-medium: 0 12px 40px rgba(31, 38, 135, 0.25);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 背景动画 */
+        .bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: bgMove 20s linear infinite;
+        }
+
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.3)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.2)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.4)"/><circle cx="90" cy="90" r="1.2" fill="rgba(255,255,255,0.3)"/></svg>');
+            animation: float 15s ease-in-out infinite;
+        }
+
+        @keyframes bgMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* 登录容器 */
+        .login-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--shadow-light);
+            overflow: hidden;
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 700px;
+            transition: var(--transition);
+        }
+
+        .login-container:hover {
+            box-shadow: var(--shadow-medium);
+            transform: translateY(-5px);
+        }
+
+        /* 左侧品牌区域 */
+        .brand-section {
+            background: var(--primary-gradient);
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 2px, transparent 2px);
+            background-size: 30px 30px;
+            animation: brandBgMove 25s linear infinite;
+        }
+
+        @keyframes brandBgMove {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(30px, 30px) rotate(360deg); }
+        }
+
+        .brand-logo {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            font-size: 3rem;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: logoFloat 3s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .brand-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+
+        .brand-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            font-weight: 300;
+            z-index: 1;
+        }
+
+        .brand-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 1;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .feature-text h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .feature-text p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        /* 右侧登录表单 */
+        .login-section {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-label {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1rem;
+            pointer-events: none;
+            transition: var(--transition);
+            background: white;
+            padding: 0 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px 15px 45px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-control:focus + .form-label,
+        .form-control:not(:placeholder-shown) + .form-label {
+            top: 0;
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            transform: translateY(-50%);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            z-index: 2;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            transition: var(--transition);
+            width: 100%;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-wechat {
+            background: linear-gradient(135deg, #07C160 0%, #06a050 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            transition: var(--transition);
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .btn-wechat:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(7, 193, 96, 0.3);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e9ecef, transparent);
+        }
+
+        .divider span {
+            background: var(--glass-bg);
+            padding: 0 20px;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .demo-users {
+            margin-top: 30px;
+        }
+
+        .demo-users h6 {
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .demo-user-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+
+        .demo-user-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .demo-user-card:hover {
+            border-color: var(--accent-color);
+            background: rgba(255, 107, 53, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .demo-user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-user-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .demo-user-goal {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .demo-user-login {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .login-footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .spinner-border {
+            color: var(--accent-color);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .login-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+            
+            .brand-section {
+                padding: 40px;
+                min-height: 300px;
+            }
+            
+            .brand-title {
+                font-size: 2rem;
+            }
+            
+            .brand-features {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .login-container {
+                border-radius: 0;
+                min-height: 100vh;
+                max-width: 100%;
+            }
+            
+            .brand-section {
+                padding: 30px;
+                min-height: 200px;
+            }
+            
+            .login-section {
+                padding: 30px;
+            }
+            
+            .demo-user-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 动画效果 */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .brand-section {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .login-section {
+            animation: slideInRight 0.8s ease-out 0.2s both;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <div class="login-wrapper">
+        <div class="login-container">
+            <!-- 左侧品牌区域 -->
+            <div class="brand-section">
+                <div class="brand-logo">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <h1 class="brand-title">FitLink</h1>
+                <p class="brand-subtitle">连接你的健身之旅</p>
+                
+                <div class="brand-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>健身社区</h4>
+                            <p>连接全球健身爱好者</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>训练追踪</h4>
+                            <p>记录你的健身进步</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>成就系统</h4>
+                            <p>解锁健身里程碑</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧登录表单 -->
+            <div class="login-section">
+                <div class="login-header">
+                    <h2 class="login-title">欢迎回来</h2>
+                    <p class="login-subtitle">登录你的健身账户</p>
+                </div>
+                
+                <div id="loginAlert" class="alert alert-danger" style="display: none;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span id="alertMessage"></span>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" class="form-control" id="username" placeholder=" " required>
+                        <label class="form-label" for="username">用户名</label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" class="form-control" id="password" placeholder=" " required>
+                        <label class="form-label" for="password">密码</label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> 立即登录
+                    </button>
+                </form>
+                
+                <button class="btn btn-wechat" onclick="loginWithWeChat()">
+                    <i class="fab fa-weixin"></i> 微信一键登录
+                </button>
+                
+                <div class="divider">
+                    <span>快速体验</span>
+                </div>
+                
+                <div class="demo-users">
+                    <div class="demo-user-grid">
+                        <div class="demo-user-card" onclick="quickLogin('user123')">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="健身达人" class="demo-user-avatar">
+                            <div class="demo-user-name">健身达人</div>
+                            <div class="demo-user-goal">增肌塑形</div>
+                            <div class="demo-user-login">点击登录</div>
+                        </div>
+                        
+                        <div class="demo-user-card" onclick="quickLogin('user456')">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="瑜伽女神" class="demo-user-avatar">
+                            <div class="demo-user-name">瑜伽女神</div>
+                            <div class="demo-user-goal">柔韧平衡</div>
+                            <div class="demo-user-login">点击登录</div>
+                        </div>
+                        
+                        <div class="demo-user-card" onclick="quickLogin('user789')">
+                            <img src="https://randomuser.me/api/portraits/men/68.jpg" alt="跑步小王子" class="demo-user-avatar">
+                            <div class="demo-user-name">跑步小王子</div>
+                            <div class="demo-user-goal">耐力提升</div>
+                            <div class="demo-user-login">点击登录</div>
+                        </div>
+                        
+                        <div class="demo-user-card" onclick="quickLogin('user101')">
+                            <img src="https://randomuser.me/api/portraits/women/55.jpg" alt="力量女神" class="demo-user-avatar">
+                            <div class="demo-user-name">力量女神</div>
+                            <div class="demo-user-goal">力量训练</div>
+                            <div class="demo-user-login">点击登录</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="loading" id="loadingIndicator">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">加载中...</span>
+                    </div>
+                    <p class="mt-2 text-muted">正在登录...</p>
+                </div>
+                
+                <div class="login-footer">
+                    <p>还没有账号？<a href="#" onclick="showRegister()">立即注册</a></p>
+                    <p><a href="#" onclick="showForgotPassword()">忘记密码？</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 页面加载动画
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // 检查登录状态
+        window.onload = function() {
+            const currentUser = localStorage.getItem('fitlink_user');
+            if (currentUser) {
+                window.location.href = 'index.html';
+            }
+        };
+
+        // 显示提示消息
+        function showAlert(message, type = 'danger') {
+            const alertDiv = document.getElementById('loginAlert');
+            const alertMessage = document.getElementById('alertMessage');
+            
+            alertMessage.textContent = message;
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.style.display = 'block';
+            
+            // 3秒后自动隐藏
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // 显示加载状态
+        function showLoading(show = true) {
+            const loading = document.getElementById('loadingIndicator');
+            const loginBtn = document.querySelector('.btn-primary');
+            const wechatBtn = document.querySelector('.btn-wechat');
+            
+            if (show) {
+                loading.style.display = 'block';
+                loginBtn.disabled = true;
+                wechatBtn.disabled = true;
+            } else {
+                loading.style.display = 'none';
+                loginBtn.disabled = false;
+                wechatBtn.disabled = false;
+            }
+        }
+
+        // 表单提交处理
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                showAlert('请填写用户名和密码');
+                return;
+            }
+            
+            showLoading(true);
+            
+            // 模拟登录请求
+            setTimeout(() => {
+                const mockUsers = [
+                    { id: 'user123', username: '健身达人', password: '123456' },
+                    { id: 'user456', username: '瑜伽女神', password: '123456' },
+                    { id: 'user789', username: '跑步小王子', password: '123456' },
+                    { id: 'user101', username: '力量女神', password: '123456' },
+                    { id: 'user102', username: '减脂达人', password: '123456' }
+                ];
+                
+                const user = mockUsers.find(u => u.username === username && u.password === password);
+                
+                if (user) {
+                    const userData = {
+                        id: user.id,
+                        name: user.username,
+                        avatar: `https://randomuser.me/api/portraits/${user.id === 'user456' || user.id === 'user101' ? 'women' : 'men'}/${Math.floor(Math.random() * 100)}.jpg`,
+                        bio: '热爱健身，坚持每一天！',
+                        goal: '增肌'
+                    };
+                    
+                    localStorage.setItem('fitlink_user', JSON.stringify(userData));
+                    showAlert('登录成功！正在跳转...', 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                } else {
+                    showLoading(false);
+                    showAlert('用户名或密码错误');
+                }
+            }, 2000);
+        });
+
+        // 微信登录模拟
+        function loginWithWeChat() {
+            showLoading(true);
+            
+            setTimeout(() => {
+                const mockUsers = [
+                    { id: 'wechat_user_001', name: '微信用户', avatar: 'https://randomuser.me/api/portraits/men/88.jpg' },
+                    { id: 'wechat_user_002', name: '微信健身达人', avatar: 'https://randomuser.me/api/portraits/women/55.jpg' }
+                ];
+                
+                const randomUser = mockUsers[Math.floor(Math.random() * mockUsers.length)];
+                
+                localStorage.setItem('fitlink_user', JSON.stringify(randomUser));
+                showAlert('微信登录成功！正在跳转...', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            }, 2500);
+        }
+
+        // 快速登录功能
+        function quickLogin(userId) {
+            showLoading(true);
+            
+            setTimeout(() => {
+                const userData = {
+                    id: userId,
+                    name: userId === 'user123' ? '健身达人' : 
+                          userId === 'user456' ? '瑜伽女神' : 
+                          userId === 'user789' ? '跑步小王子' : '力量女神',
+                    avatar: userId === 'user123' ? 'https://randomuser.me/api/portraits/men/32.jpg' :
+                           userId === 'user456' ? 'https://randomuser.me/api/portraits/women/44.jpg' :
+                           userId === 'user789' ? 'https://randomuser.me/api/portraits/men/68.jpg' :
+                           'https://randomuser.me/api/portraits/women/55.jpg',
+                    bio: '热爱健身，坚持每一天！',
+                    goal: userId === 'user123' ? '增肌塑形' : 
+                          userId === 'user456' ? '柔韧平衡' : 
+                          userId === 'user789' ? '耐力提升' : '力量训练'
+                };
+                
+                localStorage.setItem('fitlink_user', JSON.stringify(userData));
+                showAlert('快速登录成功！正在跳转...', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            }, 1500);
+        }
+
+        // 显示注册页面
+        function showRegister() {
+            showAlert('注册功能开发中，请使用体验账号登录', 'info');
+        }
+
+        // 显示忘记密码页面
+        function showForgotPassword() {
+            showAlert('密码重置功能开发中，体验账号密码均为：123456', 'info');
+        }
+
+        // 添加键盘事件监听
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                const activeElement = document.activeElement;
+                if (activeElement.id === 'username' || activeElement.id === 'password') {
+                    document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+                }
+            }
+        });
+
+        // 输入框动画效果
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
